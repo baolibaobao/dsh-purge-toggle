@@ -1,0 +1,67 @@
+{
+  "name": "dsh-purge-toggle",
+  "version": "1.0.0",
+  "description": "Per-conversation on/off switch for dsh-purge: a composer button that adds or removes the current session from Purge's excludeSessions list. 按对话开关破甲，不用改每次的配置。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-purge",
+    "deepseek-harness",
+    "toggle",
+    "per-session"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "baolibaobao"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baolibaobao/dsh-purge-toggle.git"
+  },
+  "homepage": "https://github.com/baolibaobao/dsh-purge-toggle#readme",
+  "bugs": {
+    "url": "https://github.com/baolibaobao/dsh-purge-toggle/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "install": {
+      "preferred": "tarball",
+      "tarball": "https://codeload.github.com/baolibaobao/dsh-purge-toggle/tar.gz/refs/heads/master",
+      "git": "https://github.com/baolibaobao/dsh-purge-toggle.git"
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0",
+      "profiles": [
+        "desktop",
+        "web"
+      ]
+    }
+  }
+}

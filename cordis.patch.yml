@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-purge-toggle
+      name: 'dsh-purge-toggle'
